@@ -12,20 +12,21 @@ typedef struct point
     char name;
 } Point;
 
-typedef struct kinoseans
+typedef struct motorcycle
 {
-    char title[64];
-    char hall[32];
-    int hour;
-    int minute;
-    float price;
-} Kinoseans;
+    char brand[64];
+    int year;
+    char reg_date[16];
+    float power;
+    int damaged;
+} Motorcycle;
 
 void put_point(Point z);
 float dist(Point z, Point w);
 Point midpoint(Point z, Point w);
 int get_quadrant(Point z);
 void print_boxed(const char* text);
+void print_motorcycle(Motorcycle m);
 int task1();
 int task2();
 int dz();
@@ -212,23 +213,28 @@ int task2()
     return 0;
 }
 
+void print_motorcycle(Motorcycle m)
+{
+    printf("Марка: %s | Год: %d | Регистрация: %s | Мощность: %.1f л.с. | Повреждения: %s\n",
+        m.brand, m.year, m.reg_date, m.power, m.damaged ? "да" : "нет");
+}
+
 int dz()
 {
-    Kinoseans k;
-    printf("\nДомашнее задание (Задание 3)\n");
-    printf("Введите название фильма (без пробелов, через _): ");
-    if (scanf("%63s", k.title) != 1) return 0;
-    printf("Введите зал (без пробелов): ");
-    if (scanf("%31s", k.hall) != 1) return 0;
-    printf("Введите время сеанса (часы минуты): ");
-    if (scanf("%d %d", &k.hour, &k.minute) != 2) return 0;
-    printf("Введите цену билета: ");
-    if (scanf("%f", &k.price) != 1) return 0;
+    Motorcycle m;
+    printf("\nДомашнее задание (Задание 3, вариант 20: запись Мотоцикл)\n");
+    printf("Введите марку (без пробелов, через _): ");
+    if (scanf("%63s", m.brand) != 1) return 0;
+    printf("Введите год выпуска: ");
+    if (scanf("%d", &m.year) != 1) return 0;
+    printf("Введите дату регистрации (ДД.ММ.ГГГГ): ");
+    if (scanf("%15s", m.reg_date) != 1) return 0;
+    printf("Введите мощность (л.с.): ");
+    if (scanf("%f", &m.power) != 1) return 0;
+    printf("Наличие повреждений (1 - да, 0 - нет): ");
+    if (scanf("%d", &m.damaged) != 1) return 0;
 
-    printf("\nИнформация о сеансе:\n");
-    printf("Фильм: %s\n", k.title);
-    printf("Зал: %s\n", k.hall);
-    printf("Время: %02d:%02d\n", k.hour, k.minute);
-    printf("Цена: %.2f руб.\n", k.price);
+    printf("\nДанные о мотоцикле:\n");
+    print_motorcycle(m);
     return 0;
 }
