@@ -47,7 +47,7 @@ void put_point(Point z)
 
 float dist(Point z, Point w)
 {
-    return (float)sqrt((double)(w.x - z.x) * (w.x - z.x) + (double)(w.y - z.y) * (w.y - z.y));
+    return (float)sqrt((w.x - z.x) * (w.x - z.x) + (w.y - z.y) * (w.y - z.y));
 }
 
 Point midpoint(Point z, Point w)
@@ -75,26 +75,26 @@ int task1()
     printf("\nЗадание 1\n");
     a.name = 'A';
     b.name = 'B';
-    printf("Введите координаты точки A (x y): ");
-    if (scanf("%f %f", &a.x, &a.y) != 2) return 0;
-    printf("Введите координаты точки B (x y): ");
-    if (scanf("%f %f", &b.x, &b.y) != 2) return 0;
+    printf("Введите координаты A (x y): ");
+    scanf("%f %f", &a.x, &a.y);
+    printf("Введите координаты B (x y): ");
+    scanf("%f %f", &b.x, &b.y);
 
     put_point(a);
     printf("\n");
     put_point(b);
     printf("\n");
-    printf("Расстояние между точками: %.3f\n", dist(a, b));
+    printf("Расстояние: %.3f\n", dist(a, b));
     m = midpoint(a, b);
-    printf("Середина отрезка: ");
+    printf("Середина: ");
     put_point(m);
     printf("\n");
     q = get_quadrant(a);
-    if (q > 0) printf("Точка A находится в %d четверти.\n", q);
-    else printf("Точка A лежит на координатной оси.\n");
+    if (q > 0) printf("Точка A в %d четверти.\n", q);
+    else printf("Точка A на оси.\n");
     q = get_quadrant(b);
-    if (q > 0) printf("Точка B находится в %d четверти.\n", q);
-    else printf("Точка B лежит на координатной оси.\n");
+    if (q > 0) printf("Точка B в %d четверти.\n", q);
+    else printf("Точка B на оси.\n");
     return 0;
 }
 
@@ -103,23 +103,23 @@ void print_boxed(const char* text)
     int width = 80;
     int height = 10;
     int len = (int)strlen(text);
-    int pad_left, pad_right, i, j;
+    int pad_left, pad_right;
     if (len > width - 2) len = width - 2;
     pad_left = (width - len) / 2;
     pad_right = width - len - pad_left;
 
-    for (i = 0; i < height; i++)
+    for (int i = 0; i < height; i++)
     {
         if (i == height / 2)
         {
-            for (j = 0; j < pad_left; j++) putchar('*');
+            for (int j = 0; j < pad_left; j++) putchar('*');
             printf("%.*s", len, text);
-            for (j = 0; j < pad_right; j++) putchar('*');
+            for (int j = 0; j < pad_right; j++) putchar('*');
             putchar('\n');
         }
         else
         {
-            for (j = 0; j < width; j++) putchar('*');
+            for (int j = 0; j < width; j++) putchar('*');
             putchar('\n');
         }
     }
@@ -222,19 +222,19 @@ void print_motorcycle(Motorcycle m)
 int dz()
 {
     Motorcycle m;
-    printf("\nДомашнее задание (Задание 3, вариант 20: запись Мотоцикл)\n");
-    printf("Введите марку (без пробелов, через _): ");
-    if (scanf("%63s", m.brand) != 1) return 0;
+    printf("\nДомашнее задание\n");
+    printf("Введите марку (без пробелов): ");
+    scanf("%63s", m.brand);
     printf("Введите год выпуска: ");
-    if (scanf("%d", &m.year) != 1) return 0;
-    printf("Введите дату регистрации (ДД.ММ.ГГГГ): ");
-    if (scanf("%15s", m.reg_date) != 1) return 0;
-    printf("Введите мощность (л.с.): ");
-    if (scanf("%f", &m.power) != 1) return 0;
+    scanf("%d", &m.year);
+    printf("Введите дату регистрации: ");
+    scanf("%15s", m.reg_date);
+    printf("Введите мощность: ");
+    scanf("%f", &m.power);
     printf("Наличие повреждений (1 - да, 0 - нет): ");
-    if (scanf("%d", &m.damaged) != 1) return 0;
+    scanf("%d", &m.damaged);
 
-    printf("\nДанные о мотоцикле:\n");
+    printf("\nМотоцикл:\n");
     print_motorcycle(m);
     return 0;
 }
